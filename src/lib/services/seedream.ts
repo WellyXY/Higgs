@@ -1,4 +1,4 @@
-import pool from '../db';
+import { getClient } from '../db';
 
 const SEEDREAM_API_KEY = process.env.SEEDREAM_API_KEY;
 const SEEDREAM_SERVER_URL = process.env.SEEDREAM_SERVER_URL;
@@ -21,16 +21,16 @@ interface GenerateImageResult {
   imageType?: string;
 }
 
-// 將長寬比轉換為實際尺寸
+// 將長寬比轉換為實際尺寸 (Seedream 要求至少 3686400 像素)
 function getResolutionFromAspectRatio(aspectRatio: string): { width: number; height: number } {
   switch (aspectRatio) {
     case '9:16':
-      return { width: 720, height: 1280 };
+      return { width: 1440, height: 2560 };
     case '16:9':
-      return { width: 1280, height: 720 };
+      return { width: 2560, height: 1440 };
     case '1:1':
     default:
-      return { width: 1024, height: 1024 };
+      return { width: 1920, height: 1920 };
   }
 }
 
@@ -42,7 +42,7 @@ export async function generateImage(
     throw new Error('Seedream API configuration is missing');
   }
 
-  const client = await pool.connect();
+  const client = await getClient();
 
   try {
     // 先創建一個 pending 記錄
@@ -52,7 +52,7 @@ export async function generateImage(
        RETURNING id`,
       [prompt, aspectRatio]
     );
-    const imageId = insertResult.rows[0].id;
+    const imageId = insertResult.rows[0].id as string;
 
     // 取得解析度
     const { width, height } = getResolutionFromAspectRatio(aspectRatio);
@@ -123,7 +123,7 @@ export async function getGeneratedImage(id: string): Promise<{
   status: string;
   createdAt: Date;
 } | null> {
-  const client = await pool.connect();
+  const client = await getClient();
   try {
     const result = await client.query(
       `SELECT id, prompt, aspect_ratio, image_data, image_type, status, created_at
@@ -138,13 +138,13 @@ export async function getGeneratedImage(id: string): Promise<{
 
     const row = result.rows[0];
     return {
-      id: row.id,
-      prompt: row.prompt,
-      aspectRatio: row.aspect_ratio,
-      imageData: row.image_data,
-      imageType: row.image_type,
-      status: row.status,
-      createdAt: row.created_at,
+      id: row.id as string,
+      prompt: row.prompt as string,
+      aspectRatio: row.aspect_ratio as string,
+      imageData: row.image_data as Buffer | null,
+      imageType: row.image_type as string | null,
+      status: row.status as string,
+      createdAt: row.created_at as Date,
     };
   } finally {
     client.release();
@@ -159,7 +159,7 @@ export async function listGeneratedImages(): Promise<Array<{
   status: string;
   createdAt: Date;
 }>> {
-  const client = await pool.connect();
+  const client = await getClient();
   try {
     const result = await client.query(
       `SELECT id, prompt, aspect_ratio, image_data IS NOT NULL as has_image, status, created_at
@@ -169,14 +169,64 @@ export async function listGeneratedImages(): Promise<Array<{
     );
 
     return result.rows.map((row) => ({
-      id: row.id,
-      prompt: row.prompt,
-      aspectRatio: row.aspect_ratio,
-      hasImage: row.has_image,
-      status: row.status,
-      createdAt: row.created_at,
+      id: row.id as string,
+      prompt: row.prompt as string,
+      aspectRatio: row.aspect_ratio as string,
+      hasImage: row.has_image as boolean,
+      status: row.status as string,
+      createdAt: row.created_at as Date,
     }));
   } finally {
     client.release();
   }
+}
+
+// img2img: Generate a new image based on a source image and prompt
+export async function generateImageFromImage(
+  sourceImageBase64: string,
+  prompt: string,
+  aspectRatio: string = '1:1'
+): Promise<{
+  imageData: Buffer;
+  imageType: string;
+}> {
+  if (!SEEDREAM_API_KEY || !SEEDREAM_SERVER_URL || !SEEDREAM_MODEL) {
+    throw new Error('Seedream API configuration is missing');
+  }
+
+  const { width, height } = getResolutionFromAspectRatio(aspectRatio);
+
+  // Call Seedream API for img2img (image edit endpoint)
+  const response = await fetch(`${SEEDREAM_SERVER_URL}/images/edits`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${SEEDREAM_API_KEY}`,
+    },
+    body: JSON.stringify({
+      model: SEEDREAM_MODEL,
+      prompt: prompt,
+      image: sourceImageBase64,
+      size: `${width}x${height}`,
+      response_format: 'b64_json',
+    }),
+  });
+
+  const result: SeedreamResponse = await response.json();
+
+  if (!response.ok || result.error) {
+    throw new Error(result.error?.message || 'Failed to generate image from image');
+  }
+
+  if (!result.data || result.data.length === 0 || !result.data[0].b64_json) {
+    throw new Error('No image data returned from API');
+  }
+
+  const imageData = Buffer.from(result.data[0].b64_json, 'base64');
+  const imageType = 'image/png';
+
+  return {
+    imageData,
+    imageType,
+  };
 }

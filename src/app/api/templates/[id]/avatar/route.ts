@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import pool from '@/lib/db';
+import { getClient } from '@/lib/db';
 
 export async function GET(
   request: NextRequest,
@@ -7,7 +7,7 @@ export async function GET(
 ) {
   const { id } = await params;
 
-  const client = await pool.connect();
+  const client = await getClient();
   try {
     const result = await client.query(
       `SELECT creator_avatar_data, creator_avatar_type FROM templates WHERE id = $1`,
@@ -20,9 +20,15 @@ export async function GET(
 
     const { creator_avatar_data, creator_avatar_type } = result.rows[0];
 
-    return new NextResponse(creator_avatar_data, {
+    // Ensure data is a Uint8Array for NextResponse
+    const avatarBuffer = Buffer.isBuffer(creator_avatar_data)
+      ? creator_avatar_data
+      : Buffer.from(creator_avatar_data as ArrayBuffer);
+    const avatarData = new Uint8Array(avatarBuffer);
+
+    return new NextResponse(avatarData, {
       headers: {
-        'Content-Type': creator_avatar_type || 'image/png',
+        'Content-Type': (creator_avatar_type as string) || 'image/png',
         'Cache-Control': 'public, max-age=31536000',
       },
     });

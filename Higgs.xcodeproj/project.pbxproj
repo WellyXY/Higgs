@@ -15,12 +15,14 @@
 		F01000006 /* FeatureButtonsRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000006 /* FeatureButtonsRow.swift */; };
 		F01000007 /* TemplateSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000007 /* TemplateSectionView.swift */; };
 		F01000008 /* TemplateCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000008 /* TemplateCardView.swift */; };
-		F01000009 /* ImageGenerationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000009 /* ImageGenerationView.swift */; };
+		F01000009 /* ImageToVideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000009 /* ImageToVideoView.swift */; };
 		F01000010 /* ImageEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000010 /* ImageEditView.swift */; };
 		F01000011 /* MotionControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000011 /* MotionControlView.swift */; };
 		F01000012 /* TemplateDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000012 /* TemplateDetailView.swift */; };
 		F01000013 /* PillButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000013 /* PillButton.swift */; };
 		F01000014 /* TagBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000014 /* TagBadge.swift */; };
+		F01000022 /* HiggsLogo.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000022 /* HiggsLogo.swift */; };
+		F01000023 /* AppIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000023 /* AppIconView.swift */; };
 		F01000015 /* Template.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000015 /* Template.swift */; };
 		F01000016 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000016 /* HomeViewModel.swift */; };
 		F01000017 /* APIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000017 /* APIService.swift */; };
@@ -39,12 +41,14 @@
 		F02000006 /* FeatureButtonsRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureButtonsRow.swift; sourceTree = "<group>"; };
 		F02000007 /* TemplateSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateSectionView.swift; sourceTree = "<group>"; };
 		F02000008 /* TemplateCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateCardView.swift; sourceTree = "<group>"; };
-		F02000009 /* ImageGenerationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageGenerationView.swift; sourceTree = "<group>"; };
+		F02000009 /* ImageToVideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageToVideoView.swift; sourceTree = "<group>"; };
 		F02000010 /* ImageEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageEditView.swift; sourceTree = "<group>"; };
 		F02000011 /* MotionControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionControlView.swift; sourceTree = "<group>"; };
 		F02000012 /* TemplateDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateDetailView.swift; sourceTree = "<group>"; };
 		F02000013 /* PillButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PillButton.swift; sourceTree = "<group>"; };
 		F02000014 /* TagBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagBadge.swift; sourceTree = "<group>"; };
+		F02000022 /* HiggsLogo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HiggsLogo.swift; sourceTree = "<group>"; };
+		F02000023 /* AppIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconView.swift; sourceTree = "<group>"; };
 		F02000015 /* Template.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Template.swift; sourceTree = "<group>"; };
 		F02000016 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 		F02000017 /* APIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIService.swift; sourceTree = "<group>"; };
@@ -122,6 +126,8 @@
 			children = (
 				F02000013 /* PillButton.swift */,
 				F02000014 /* TagBadge.swift */,
+				F02000022 /* HiggsLogo.swift */,
+				F02000023 /* AppIconView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -183,7 +189,7 @@
 		F05000013 /* Create */ = {
 			isa = PBXGroup;
 			children = (
-				F02000009 /* ImageGenerationView.swift */,
+				F02000009 /* ImageToVideoView.swift */,
 				F02000010 /* ImageEditView.swift */,
 				F02000011 /* MotionControlView.swift */,
 			);
@@ -279,6 +285,8 @@
 				F01000017 /* APIService.swift in Sources */,
 				F01000018 /* Theme.swift in Sources */,
 				F01000019 /* Extensions.swift in Sources */,
+				F01000022 /* HiggsLogo.swift in Sources */,
+				F01000023 /* AppIconView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import pool, { initDB } from '@/lib/db';
+import { getClient, initDB } from '@/lib/db';
 
 // GET - 獲取所有 templates（給 APP 使用）
 export async function GET(request: NextRequest) {
@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const category = searchParams.get('category');
 
-  const client = await pool.connect();
+  const client = await getClient();
   try {
     let query = `
       SELECT
@@ -18,6 +18,7 @@ export async function GET(request: NextRequest) {
         creator_avatar_data IS NOT NULL as has_avatar,
         use_count,
         category,
+        pipeline,
         created_at
       FROM templates
     `;
@@ -40,6 +41,7 @@ export async function GET(request: NextRequest) {
       creatorAvatarURL: row.has_avatar ? `/api/templates/${row.id}/avatar` : null,
       useCount: row.use_count,
       category: row.category,
+      pipeline: row.pipeline || [],
       createdAt: row.created_at,
     }));
 
@@ -47,6 +49,15 @@ export async function GET(request: NextRequest) {
   } finally {
     client.release();
   }
+}
+
+// Pipeline step type definition
+interface PipelineStep {
+  type: 'generate_image' | 'generate_video';
+  prompt: string;
+  model?: string;
+  aspectRatio?: string;
+  inputSource?: 'user_image' | 'previous_step';
 }
 
 // POST - 新增 template（管理用）
@@ -58,6 +69,7 @@ export async function POST(request: NextRequest) {
   const category = formData.get('category') as string;
   const thumbnail = formData.get('thumbnail') as File | null;
   const creatorAvatar = formData.get('creatorAvatar') as File | null;
+  const pipelineJson = formData.get('pipeline') as string | null;
 
   if (!title || !category) {
     return NextResponse.json(
@@ -74,7 +86,41 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const client = await pool.connect();
+  // Parse and validate pipeline
+  let pipeline: PipelineStep[] = [];
+  if (pipelineJson) {
+    try {
+      pipeline = JSON.parse(pipelineJson);
+      if (!Array.isArray(pipeline)) {
+        return NextResponse.json(
+          { error: 'Pipeline 必須是陣列' },
+          { status: 400 }
+        );
+      }
+      // Validate each step
+      for (const step of pipeline) {
+        if (!step.type || !['generate_image', 'generate_video'].includes(step.type)) {
+          return NextResponse.json(
+            { error: 'Pipeline 步驟類型無效' },
+            { status: 400 }
+          );
+        }
+        if (!step.prompt || typeof step.prompt !== 'string') {
+          return NextResponse.json(
+            { error: 'Pipeline 步驟必須包含 prompt' },
+            { status: 400 }
+          );
+        }
+      }
+    } catch {
+      return NextResponse.json(
+        { error: 'Pipeline JSON 格式無效' },
+        { status: 400 }
+      );
+    }
+  }
+
+  const client = await getClient();
   try {
     let thumbnailData: Buffer | null = null;
     let thumbnailType: string | null = null;
@@ -94,10 +140,10 @@ export async function POST(request: NextRequest) {
     }
 
     const result = await client.query(
-      `INSERT INTO templates (title, thumbnail_data, thumbnail_type, creator_avatar_data, creator_avatar_type, category)
-       VALUES ($1, $2, $3, $4, $5, $6)
+      `INSERT INTO templates (title, thumbnail_data, thumbnail_type, creator_avatar_data, creator_avatar_type, category, pipeline)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)
        RETURNING id`,
-      [title, thumbnailData, thumbnailType, avatarData, avatarType, category]
+      [title, thumbnailData, thumbnailType, avatarData, avatarType, category, JSON.stringify(pipeline)]
     );
 
     return NextResponse.json({

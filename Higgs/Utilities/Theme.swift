@@ -14,10 +14,11 @@ enum Theme {
     static let border = Color(hex: "#333333")
     static let borderLight = Color.white.opacity(0.1)
 
-    // Accent colors (2024 trend: soft, muted tones)
+    // Accent colors
     static let accentOrange = Color(hex: "#E8956D")  // Soft coral
     static let accentGreen = Color(hex: "#6BBEAA")   // Soft sage teal
     static let accentPurple = Color(hex: "#A78BDA")  // Soft lavender
+    static let accentLime = Color(hex: "#CDFF00")    // Bright lime for branding
 
     // MARK: - Dimensions
     static let cardRadius: CGFloat = 16

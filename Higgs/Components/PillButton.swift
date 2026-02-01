@@ -16,8 +16,8 @@ struct PillButton: View {
                     .tracking(1.5)
             }
             .foregroundStyle(Theme.textPrimary)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 12)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 16)
             .background(Theme.bgCard)
             .clipShape(RoundedRectangle(cornerRadius: Theme.buttonRadius))
             .overlay(

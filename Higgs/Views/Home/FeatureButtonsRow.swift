@@ -1,18 +1,18 @@
 import SwiftUI
 
 enum FeatureType: String, CaseIterable {
-    case applyEffects = "Apply Effects"
-    case connectFrames = "Connect Frames"
-    case buildWorlds = "Build Worlds"
+    case imageToVideo = "Image to Video"
+    case imageEdit = "Image Edit"
+    case motionControl = "Motion Control"
 
     var icon: String {
         switch self {
-        case .applyEffects:
-            return "wand.and.stars"
-        case .connectFrames:
-            return "rectangle.on.rectangle"
-        case .buildWorlds:
-            return "globe.americas.fill"
+        case .imageToVideo:
+            return "video.badge.waveform"
+        case .imageEdit:
+            return "photo.badge.plus"
+        case .motionControl:
+            return "figure.walk.motion"
         }
     }
 }

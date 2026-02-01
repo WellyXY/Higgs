@@ -1,25 +1,58 @@
-import pool from '../db';
+import { getClient } from '../db';
 import { getGeneratedImage } from './seedream';
 
 const PARROT_API_KEY = process.env.PARROT_API_KEY;
 const PARROT_API_URL = process.env.PARROT_API_URL;
+const PARROT_BASE_URL = 'https://parrot.pika.art';
 
-interface ParrotResponse {
-  video?: {
-    url?: string;
-    resultUrl?: string;
-  };
-  resultUrl?: string;
-  url?: string;
-  error?: {
-    message: string;
-  };
+interface SubmitResponse {
+  video_id?: string;
+  id?: string;
+  error?: { message: string };
+}
+
+interface StatusResponse {
+  id: string;
+  status: string;
+  url?: string;  // API 回傳 url 而非 video_url
+  video_url?: string;
+  thumbnail_url?: string;
+  duration?: number;
+  progress?: number;
+  error?: { message: string };
 }
 
 interface GenerateVideoResult {
   id: string;
   status: string;
   videoUrl?: string;
+}
+
+// 輪詢間隔和最大次數
+const POLL_INTERVAL_MS = 3000; // 3 秒
+const MAX_POLL_ATTEMPTS = 60; // 最多 3 分鐘
+
+// 等待函數
+function sleep(ms: number): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+// 查詢視頻狀態
+async function checkVideoStatus(jobId: string): Promise<StatusResponse> {
+  const response = await fetch(`${PARROT_BASE_URL}/api/v1/generate/v0/videos/${jobId}`, {
+    method: 'GET',
+    headers: {
+      'X-API-KEY': PARROT_API_KEY!,
+    },
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(`Status check failed: ${JSON.stringify(result)}`);
+  }
+
+  return result as StatusResponse;
 }
 
 export async function generateVideo(
@@ -36,7 +69,7 @@ export async function generateVideo(
     throw new Error('Source image not found or has no data');
   }
 
-  const client = await pool.connect();
+  const client = await getClient();
 
   try {
     // 先創建一個 pending 記錄
@@ -46,48 +79,95 @@ export async function generateVideo(
        RETURNING id`,
       [imageId, prompt]
     );
-    const videoId = insertResult.rows[0].id;
+    const videoId = insertResult.rows[0].id as string;
 
-    // 將圖片轉換為 base64 data URL
-    const imageBase64 = sourceImage.imageData.toString('base64');
-    const imageDataUrl = `data:${sourceImage.imageType};base64,${imageBase64}`;
+    // 建立 FormData，用 multipart/form-data 傳送
+    const formData = new FormData();
 
-    // 呼叫 Parrot API
+    // 將圖片 Buffer 轉為 Blob
+    const imageBlob = new Blob([sourceImage.imageData], {
+      type: sourceImage.imageType || 'image/png'
+    });
+    formData.append('image', imageBlob, 'image.png');
+    formData.append('promptText', prompt);
+
+    // Step 1: 提交生成請求
     const response = await fetch(PARROT_API_URL, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${PARROT_API_KEY}`,
+        'X-API-KEY': PARROT_API_KEY,
       },
-      body: JSON.stringify({
-        image: imageDataUrl,
-        promptText: prompt,
-      }),
+      body: formData,
     });
 
-    const result: ParrotResponse = await response.json();
+    const resultText = await response.text();
+    let submitResult: SubmitResponse;
+    try {
+      submitResult = JSON.parse(resultText);
+    } catch {
+      throw new Error(`Invalid JSON response: ${resultText.slice(0, 200)}`);
+    }
 
-    if (!response.ok || result.error) {
-      // 更新狀態為失敗
+    if (!response.ok || submitResult.error) {
       await client.query(
         `UPDATE generated_videos SET status = 'failed' WHERE id = $1`,
         [videoId]
       );
-      throw new Error(result.error?.message || 'Failed to generate video');
+      const errorMsg = submitResult.error?.message || JSON.stringify(submitResult).slice(0, 200);
+      throw new Error(`Parrot API error (${response.status}): ${errorMsg}`);
     }
 
-    // 取得視頻 URL（根據 API 回傳格式取得）
-    const videoUrl = result.video?.url || result.video?.resultUrl || result.resultUrl || result.url;
+    // 取得 job ID
+    const jobId = submitResult.video_id || submitResult.id;
+    if (!jobId) {
+      await client.query(
+        `UPDATE generated_videos SET status = 'failed' WHERE id = $1`,
+        [videoId]
+      );
+      throw new Error(`No job ID in response: ${JSON.stringify(submitResult)}`);
+    }
+
+    // 更新狀態為 processing
+    await client.query(
+      `UPDATE generated_videos SET status = 'processing' WHERE id = $1`,
+      [videoId]
+    );
+
+    // Step 2: 輪詢查詢狀態
+    let videoUrl: string | undefined;
+    for (let attempt = 0; attempt < MAX_POLL_ATTEMPTS; attempt++) {
+      await sleep(POLL_INTERVAL_MS);
+
+      const statusResult = await checkVideoStatus(jobId);
+
+      // 檢查是否完成
+      if (['finished', 'completed', 'done'].includes(statusResult.status)) {
+        videoUrl = statusResult.url || statusResult.video_url;
+        break;
+      }
+
+      // 檢查是否失敗
+      if (statusResult.status === 'failed') {
+        await client.query(
+          `UPDATE generated_videos SET status = 'failed' WHERE id = $1`,
+          [videoId]
+        );
+        throw new Error(`Video generation failed: ${statusResult.error?.message || 'Unknown error'}`);
+      }
+
+      // 仍在處理中，繼續輪詢
+      console.log(`Video ${jobId} status: ${statusResult.status} (attempt ${attempt + 1}/${MAX_POLL_ATTEMPTS})`);
+    }
 
     if (!videoUrl) {
       await client.query(
         `UPDATE generated_videos SET status = 'failed' WHERE id = $1`,
         [videoId]
       );
-      throw new Error('No video URL returned from API');
+      throw new Error('Video generation timed out');
     }
 
-    // 更新資料庫記錄
+    // Step 3: 更新資料庫記錄
     await client.query(
       `UPDATE generated_videos
        SET video_url = $1, status = 'completed'
@@ -113,7 +193,7 @@ export async function getGeneratedVideo(id: string): Promise<{
   status: string;
   createdAt: Date;
 } | null> {
-  const client = await pool.connect();
+  const client = await getClient();
   try {
     const result = await client.query(
       `SELECT id, source_image_id, prompt, video_url, status, created_at
@@ -128,12 +208,12 @@ export async function getGeneratedVideo(id: string): Promise<{
 
     const row = result.rows[0];
     return {
-      id: row.id,
-      sourceImageId: row.source_image_id,
-      prompt: row.prompt,
-      videoUrl: row.video_url,
-      status: row.status,
-      createdAt: row.created_at,
+      id: row.id as string,
+      sourceImageId: row.source_image_id as string,
+      prompt: row.prompt as string,
+      videoUrl: row.video_url as string | null,
+      status: row.status as string,
+      createdAt: row.created_at as Date,
     };
   } finally {
     client.release();
@@ -148,7 +228,7 @@ export async function listGeneratedVideos(): Promise<Array<{
   status: string;
   createdAt: Date;
 }>> {
-  const client = await pool.connect();
+  const client = await getClient();
   try {
     const result = await client.query(
       `SELECT id, source_image_id, prompt, video_url, status, created_at
@@ -158,12 +238,12 @@ export async function listGeneratedVideos(): Promise<Array<{
     );
 
     return result.rows.map((row) => ({
-      id: row.id,
-      sourceImageId: row.source_image_id,
-      prompt: row.prompt,
-      videoUrl: row.video_url,
-      status: row.status,
-      createdAt: row.created_at,
+      id: row.id as string,
+      sourceImageId: row.source_image_id as string,
+      prompt: row.prompt as string,
+      videoUrl: row.video_url as string | null,
+      status: row.status as string,
+      createdAt: row.created_at as Date,
     }));
   } finally {
     client.release();

@@ -5,21 +5,13 @@ struct HeaderView: View {
 
     var body: some View {
         HStack {
-            // Logo with PLUS badge
-            HStack(spacing: 4) {
+            // Logo with text
+            HStack(spacing: 8) {
+                HiggsLogo(size: 28)
+
                 Text("Higgs")
                     .font(Theme.font(Theme.fontXL, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
-
-                Text("PLUS")
-                    .font(Theme.font(Theme.fontXS, weight: .bold))
-                    .textCase(.uppercase)
-                    .tracking(1)
-                    .foregroundStyle(Theme.bgPrimary)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 3)
-                    .background(Theme.textPrimary)
-                    .clipShape(RoundedRectangle(cornerRadius: Theme.smallRadius))
             }
 
             Spacer()

@@ -30,6 +30,13 @@ interface GeneratedVideo {
   created_at: string;
 }
 
+interface PipelineStep {
+  type: 'generate_image' | 'generate_video';
+  prompt: string;
+  aspectRatio?: string;
+  inputSource?: 'user_image' | 'previous_step';
+}
+
 interface Template {
   id: string;
   title: string;
@@ -37,6 +44,7 @@ interface Template {
   creatorAvatarURL: string | null;
   useCount: number;
   category: string;
+  pipeline: PipelineStep[];
   createdAt: string;
 }
 
@@ -80,6 +88,9 @@ export default function Home() {
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
   const [templates, setTemplates] = useState<Template[]>([]);
   const [showTemplates, setShowTemplates] = useState(false);
+  const [pipelineSteps, setPipelineSteps] = useState<PipelineStep[]>([
+    { type: 'generate_video', prompt: '', inputSource: 'user_image' }
+  ]);
 
   const imageInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
@@ -265,15 +276,44 @@ export default function Home() {
     }
   };
 
+  // Pipeline handlers
+  const addPipelineStep = () => {
+    setPipelineSteps([
+      ...pipelineSteps,
+      { type: 'generate_video', prompt: '', inputSource: 'previous_step' }
+    ]);
+  };
+
+  const removePipelineStep = (index: number) => {
+    if (pipelineSteps.length > 1) {
+      setPipelineSteps(pipelineSteps.filter((_, i) => i !== index));
+    }
+  };
+
+  const updatePipelineStep = (index: number, updates: Partial<PipelineStep>) => {
+    setPipelineSteps(pipelineSteps.map((step, i) =>
+      i === index ? { ...step, ...updates } : step
+    ));
+  };
+
   const handleTemplateSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setUploading(true);
     setMessage(null);
 
+    // Validate pipeline
+    const validPipeline = pipelineSteps.filter(step => step.prompt.trim());
+    if (validPipeline.length === 0) {
+      setMessage({ type: 'error', text: '請至少添加一個有效的 Pipeline 步驟' });
+      setUploading(false);
+      return;
+    }
+
     try {
       const formData = new FormData();
       formData.append('title', templateTitle);
       formData.append('category', templateCategory);
+      formData.append('pipeline', JSON.stringify(validPipeline));
 
       if (thumbnailInputRef.current?.files?.[0]) {
         formData.append('thumbnail', thumbnailInputRef.current.files[0]);
@@ -295,6 +335,7 @@ export default function Home() {
         setTemplateCategory('mustTry');
         setThumbnailPreview(null);
         setAvatarPreview(null);
+        setPipelineSteps([{ type: 'generate_video', prompt: '', inputSource: 'user_image' }]);
         if (thumbnailInputRef.current) thumbnailInputRef.current.value = '';
         if (avatarInputRef.current) avatarInputRef.current.value = '';
         if (showTemplates) fetchTemplates();
@@ -533,6 +574,104 @@ export default function Home() {
                 </div>
               </div>
 
+              {/* Pipeline Editor */}
+              <div>
+                <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 font-mono">
+                  Pipeline 步驟 *
+                </label>
+                <div className="space-y-3">
+                  {pipelineSteps.map((step, index) => (
+                    <div
+                      key={index}
+                      className="p-4 bg-[#111111] border border-[#333333] rounded-lg"
+                    >
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="text-sm font-bold text-white font-mono">
+                          Step {index + 1}
+                        </span>
+                        {pipelineSteps.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => removePipelineStep(index)}
+                            className="p-1 text-gray-400 hover:text-red-500 transition-colors"
+                          >
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                          </button>
+                        )}
+                      </div>
+
+                      {/* Step Type */}
+                      <div className="mb-3">
+                        <label className="block text-xs text-gray-500 font-mono mb-1">類型</label>
+                        <select
+                          value={step.type}
+                          onChange={(e) => updatePipelineStep(index, { type: e.target.value as 'generate_image' | 'generate_video' })}
+                          className="w-full px-3 py-2 bg-black border border-[#333333] rounded text-white font-mono text-sm focus:outline-none focus:border-white transition-colors"
+                        >
+                          <option value="generate_image">生成圖片</option>
+                          <option value="generate_video">生成視頻</option>
+                        </select>
+                      </div>
+
+                      {/* Prompt */}
+                      <div className="mb-3">
+                        <label className="block text-xs text-gray-500 font-mono mb-1">Prompt</label>
+                        <textarea
+                          value={step.prompt}
+                          onChange={(e) => updatePipelineStep(index, { prompt: e.target.value })}
+                          rows={2}
+                          className="w-full px-3 py-2 bg-black border border-[#333333] rounded text-white font-mono text-sm focus:outline-none focus:border-white transition-colors resize-none"
+                          placeholder="輸入 Prompt..."
+                        />
+                      </div>
+
+                      {/* Aspect Ratio (only for generate_image) */}
+                      {step.type === 'generate_image' && (
+                        <div className="mb-3">
+                          <label className="block text-xs text-gray-500 font-mono mb-1">長寬比</label>
+                          <select
+                            value={step.aspectRatio || '1:1'}
+                            onChange={(e) => updatePipelineStep(index, { aspectRatio: e.target.value })}
+                            className="w-full px-3 py-2 bg-black border border-[#333333] rounded text-white font-mono text-sm focus:outline-none focus:border-white transition-colors"
+                          >
+                            <option value="1:1">1:1</option>
+                            <option value="9:16">9:16</option>
+                            <option value="16:9">16:9</option>
+                          </select>
+                        </div>
+                      )}
+
+                      {/* Input Source */}
+                      <div>
+                        <label className="block text-xs text-gray-500 font-mono mb-1">輸入來源</label>
+                        <select
+                          value={step.inputSource || 'user_image'}
+                          onChange={(e) => updatePipelineStep(index, { inputSource: e.target.value as 'user_image' | 'previous_step' })}
+                          className="w-full px-3 py-2 bg-black border border-[#333333] rounded text-white font-mono text-sm focus:outline-none focus:border-white transition-colors"
+                        >
+                          <option value="user_image">用戶原圖</option>
+                          {index > 0 && <option value="previous_step">上一步輸出</option>}
+                        </select>
+                      </div>
+                    </div>
+                  ))}
+
+                  {/* Add Step Button */}
+                  <button
+                    type="button"
+                    onClick={addPipelineStep}
+                    className="w-full py-3 px-4 bg-[#1a1a1a] border border-dashed border-[#333333] rounded-lg text-gray-400 font-mono text-sm hover:border-white hover:text-white transition-colors flex items-center justify-center gap-2"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                    </svg>
+                    添加步驟
+                  </button>
+                </div>
+              </div>
+
               {/* Message */}
               {message && (
                 <div
@@ -614,6 +753,11 @@ export default function Home() {
                             <span className="text-xs px-2 py-1 bg-purple-900/50 text-purple-300 rounded font-mono">
                               +{template.useCount.toLocaleString()} uses
                             </span>
+                            {template.pipeline && template.pipeline.length > 0 && (
+                              <span className="text-xs px-2 py-1 bg-green-900/50 text-green-300 rounded font-mono">
+                                {template.pipeline.length} step{template.pipeline.length > 1 ? 's' : ''}
+                              </span>
+                            )}
                           </div>
                           <span className="text-xs text-gray-500 font-mono">
                             {new Date(template.createdAt).toLocaleString('zh-TW')}
@@ -645,6 +789,8 @@ export default function Home() {
                 <p><span className="text-green-400">GET</span> /api/templates</p>
                 <p><span className="text-green-400">GET</span> /api/templates?category=mustTry</p>
                 <p><span className="text-yellow-400">PATCH</span> /api/templates/[id] → +1 useCount</p>
+                <p><span className="text-blue-400">POST</span> /api/templates/execute</p>
+                <p className="text-xs text-gray-600 ml-4">FormData: templateId, userImage</p>
               </div>
             </div>
           </div>

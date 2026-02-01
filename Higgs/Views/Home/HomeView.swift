@@ -14,7 +14,7 @@ struct HomeView: View {
 
                     // Create New Card
                     CreateNewCard {
-                        selectedFeature = .applyEffects
+                        selectedFeature = .imageToVideo
                     }
 
                     // Feature Buttons Row
@@ -53,17 +53,16 @@ struct HomeView: View {
     @ViewBuilder
     private func featureDestination(for feature: FeatureType) -> some View {
         switch feature {
-        case .applyEffects:
-            ImageGenerationView()
-        case .connectFrames:
+        case .imageToVideo:
+            ImageToVideoView()
+        case .imageEdit:
             ImageEditView()
-        case .buildWorlds:
+        case .motionControl:
             MotionControlView()
         }
     }
 }
 
-// Make FeatureType conform to Hashable for navigation
 extension FeatureType: Identifiable {
     var id: String { rawValue }
 }
