@@ -8,18 +8,18 @@ struct HeaderView: View {
             // Logo with PLUS badge
             HStack(spacing: 4) {
                 Text("Higgs")
-                    .font(Theme.monoFont(size: 22, weight: .bold))
+                    .font(Theme.font(Theme.fontXL, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
 
                 Text("PLUS")
-                    .font(Theme.monoFont(size: 9, weight: .bold))
+                    .font(Theme.font(Theme.fontXS, weight: .bold))
                     .textCase(.uppercase)
-                    .tracking(0.5)
-                    .foregroundStyle(.black)
+                    .tracking(1)
+                    .foregroundStyle(Theme.bgPrimary)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 3)
                     .background(Theme.textPrimary)
-                    .clipShape(RoundedRectangle(cornerRadius: 4))
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.smallRadius))
             }
 
             Spacer()
@@ -30,7 +30,7 @@ struct HeaderView: View {
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(Theme.accentOrange)
                 Text("\(credits)")
-                    .font(Theme.monoFont(size: 14, weight: .semibold))
+                    .font(Theme.font(Theme.fontSM, weight: .semibold))
                     .foregroundStyle(Theme.textPrimary)
             }
             .padding(.horizontal, 12)
@@ -49,5 +49,5 @@ struct HeaderView: View {
 
 #Preview {
     HeaderView()
-        .background(Color.black)
+        .background(Theme.bgPrimary)
 }

@@ -10,7 +10,7 @@ struct TemplateSectionView: View {
             // Section Header
             HStack(spacing: 10) {
                 Text(category.rawValue)
-                    .font(Theme.monoFont(size: 18, weight: .bold))
+                    .font(Theme.font(Theme.fontLG, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
 
                 if let tagType = category.tagType {
@@ -42,5 +42,5 @@ struct TemplateSectionView: View {
         category: .mustTry,
         templates: Template.templates(for: .mustTry)
     )
-    .background(Color.black)
+    .background(Theme.bgPrimary)
 }

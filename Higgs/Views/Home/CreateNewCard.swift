@@ -15,12 +15,12 @@ struct CreateNewCard: View {
 
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Create New")
-                            .font(Theme.monoFont(size: 16, weight: .semibold))
+                            .font(Theme.font(Theme.fontBase, weight: .bold))
                             .foregroundStyle(Theme.textPrimary)
 
                         Text("Start from images, video or text")
-                            .font(Theme.sansFont(size: 13, weight: .regular))
-                            .foregroundStyle(Theme.textSecondary)
+                            .font(Theme.font(Theme.fontXS, weight: .regular))
+                            .foregroundStyle(Theme.accentGray)
                     }
                 }
 
@@ -29,16 +29,7 @@ struct CreateNewCard: View {
                 // Right illustration placeholder
                 ZStack {
                     RoundedRectangle(cornerRadius: 12)
-                        .fill(
-                            LinearGradient(
-                                colors: [
-                                    Color(hex: "#3a3a3a"),
-                                    Color(hex: "#2a2a2a")
-                                ],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            )
-                        )
+                        .fill(Theme.bgOverlay)
                         .frame(width: 100, height: 70)
 
                     Image(systemName: "paintpalette.fill")
@@ -50,9 +41,9 @@ struct CreateNewCard: View {
             .padding(.trailing, 8)
             .padding(.vertical, 12)
             .background(Theme.bgCard)
-            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .clipShape(RoundedRectangle(cornerRadius: Theme.cardRadius))
             .overlay(
-                RoundedRectangle(cornerRadius: 16)
+                RoundedRectangle(cornerRadius: Theme.cardRadius)
                     .stroke(Theme.border, lineWidth: 1)
             )
         }
@@ -63,5 +54,5 @@ struct CreateNewCard: View {
 
 #Preview {
     CreateNewCard()
-        .background(Color.black)
+        .background(Theme.bgPrimary)
 }

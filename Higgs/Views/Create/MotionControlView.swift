@@ -17,6 +17,10 @@ struct MotionControlView: View {
                     .fill(Theme.bgCard)
                     .frame(maxWidth: .infinity)
                     .frame(height: 280)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: Theme.cardRadius)
+                            .stroke(Theme.border, lineWidth: 1)
+                    )
 
                 if let imageData = selectedImageData,
                    let uiImage = UIImage(data: imageData) {
@@ -30,9 +34,11 @@ struct MotionControlView: View {
                             Image(systemName: "figure.walk.motion")
                                 .font(.system(size: 48))
                                 .foregroundStyle(Theme.textSecondary)
-                            Text("Select an image to animate")
-                                .font(.system(size: 14))
-                                .foregroundStyle(Theme.textSecondary)
+                            Text("SELECT AN IMAGE TO ANIMATE")
+                                .font(Theme.font(Theme.fontXS, weight: .bold))
+                                .textCase(.uppercase)
+                                .tracking(1.5)
+                                .foregroundStyle(Theme.accentGray)
                         }
                     }
                 }
@@ -41,9 +47,11 @@ struct MotionControlView: View {
 
             // Motion Type Selection
             VStack(alignment: .leading, spacing: 12) {
-                Text("Motion Type")
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(Theme.textPrimary)
+                Text("MOTION TYPE")
+                    .font(Theme.font(Theme.fontXS, weight: .bold))
+                    .textCase(.uppercase)
+                    .tracking(1.5)
+                    .foregroundStyle(Theme.accentGray)
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 12) {
@@ -63,17 +71,19 @@ struct MotionControlView: View {
             // Intensity Slider
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text("Intensity")
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundStyle(Theme.textPrimary)
+                    Text("INTENSITY")
+                        .font(Theme.font(Theme.fontXS, weight: .bold))
+                        .textCase(.uppercase)
+                        .tracking(1.5)
+                        .foregroundStyle(Theme.accentGray)
                     Spacer()
                     Text("\(Int(motionIntensity * 100))%")
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundStyle(Theme.textSecondary)
+                        .font(Theme.font(Theme.fontSM, weight: .bold))
+                        .foregroundStyle(Theme.textPrimary)
                 }
 
                 Slider(value: $motionIntensity, in: 0...1)
-                    .tint(Theme.accentOrange)
+                    .tint(Theme.textPrimary)
             }
             .padding(Theme.paddingMedium)
 
@@ -88,15 +98,17 @@ struct MotionControlView: View {
                                 .tint(Theme.bgPrimary)
                         } else {
                             Image(systemName: "play.fill")
-                            Text("Generate Motion")
+                            Text("GENERATE MOTION")
+                                .font(Theme.font(Theme.fontSM, weight: .bold))
+                                .textCase(.uppercase)
+                                .tracking(1.5)
                         }
                     }
-                    .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(Theme.bgPrimary)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
                     .background(Theme.textPrimary)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.buttonRadius))
                 }
                 .disabled(selectedImageData == nil || isProcessing)
                 .opacity(selectedImageData == nil ? 0.5 : 1)
@@ -153,9 +165,11 @@ struct MotionTypeButton: View {
         Button(action: action) {
             VStack(spacing: 6) {
                 Image(systemName: type.icon)
-                    .font(.system(size: 20))
+                    .font(.system(size: 20, weight: .bold))
                 Text(type.rawValue)
-                    .font(.system(size: 12))
+                    .font(Theme.font(Theme.fontXS, weight: .bold))
+                    .textCase(.uppercase)
+                    .tracking(1)
             }
             .foregroundStyle(isSelected ? Theme.bgPrimary : Theme.textPrimary)
             .padding(.horizontal, 16)

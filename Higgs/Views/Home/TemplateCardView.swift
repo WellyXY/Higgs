@@ -5,7 +5,7 @@ struct TemplateCardView: View {
     var onTap: () -> Void = {}
 
     private let cardWidth: CGFloat = 160
-    private let aspectRatio: CGFloat = 0.75 // 3:4 ratio (width:height)
+    private let aspectRatio: CGFloat = 0.75 // 3:4 ratio
 
     var body: some View {
         Button(action: onTap) {
@@ -14,57 +14,46 @@ struct TemplateCardView: View {
                 ZStack(alignment: .topLeading) {
                     // Thumbnail image
                     RoundedRectangle(cornerRadius: 12)
-                        .fill(
-                            LinearGradient(
-                                colors: [
-                                    Color(hex: "#3a3a3a"),
-                                    Color(hex: "#252525")
-                                ],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            )
-                        )
+                        .fill(Theme.bgCard)
                         .frame(width: cardWidth, height: cardWidth / aspectRatio)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
+                                .stroke(Theme.border, lineWidth: 1)
+                        )
                         .overlay(
                             Image(systemName: "photo.fill")
                                 .font(.system(size: 32))
-                                .foregroundStyle(Theme.textTertiary)
+                                .foregroundStyle(Theme.textSecondary)
                         )
 
                     // Creator avatar (if available)
                     if template.creatorAvatarURL != nil {
                         Circle()
-                            .fill(
-                                LinearGradient(
-                                    colors: [Color(hex: "#4a4a4a"), Color(hex: "#3a3a3a")],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                )
-                            )
+                            .fill(Theme.bgCard)
                             .frame(width: 32, height: 32)
                             .overlay(
                                 Circle()
-                                    .stroke(Theme.bgCard, lineWidth: 2)
+                                    .stroke(Theme.border, lineWidth: 2)
                             )
                             .overlay(
                                 Image(systemName: "person.fill")
                                     .font(.system(size: 14))
-                                    .foregroundStyle(Theme.textSecondary)
+                                    .foregroundStyle(Theme.accentGray)
                             )
                             .padding(10)
                     }
                 }
 
-                // Title - using sans font for card titles
+                // Title
                 Text(template.title)
-                    .font(Theme.sansFont(size: 15, weight: .medium))
+                    .font(Theme.font(Theme.fontSM, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
                     .lineLimit(1)
 
-                // Use count - mono font
+                // Use count
                 Text(template.formattedUseCount)
-                    .font(Theme.monoFont(size: 12, weight: .regular))
-                    .foregroundStyle(Theme.textSecondary)
+                    .font(Theme.font(Theme.fontXS, weight: .regular))
+                    .foregroundStyle(Theme.accentGray)
             }
             .frame(width: cardWidth)
         }
@@ -78,5 +67,5 @@ struct TemplateCardView: View {
         TemplateCardView(template: Template.mockTemplates[2])
     }
     .padding()
-    .background(Color.black)
+    .background(Theme.bgPrimary)
 }

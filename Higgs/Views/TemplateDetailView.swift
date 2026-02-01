@@ -10,27 +10,24 @@ struct TemplateDetailView: View {
             // Template Preview
             ZStack {
                 RoundedRectangle(cornerRadius: Theme.cardRadius)
-                    .fill(
-                        LinearGradient(
-                            colors: [
-                                Color(hex: "#2a2a2a"),
-                                Color(hex: "#1a1a1a")
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
+                    .fill(Theme.bgCard)
                     .frame(maxWidth: .infinity)
                     .frame(height: 400)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: Theme.cardRadius)
+                            .stroke(Theme.border, lineWidth: 1)
+                    )
 
                 VStack(spacing: 16) {
                     Image(systemName: "play.circle.fill")
                         .font(.system(size: 64))
                         .foregroundStyle(Theme.textPrimary.opacity(0.8))
 
-                    Text("Preview")
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundStyle(Theme.textSecondary)
+                    Text("PREVIEW")
+                        .font(Theme.font(Theme.fontSM, weight: .bold))
+                        .textCase(.uppercase)
+                        .tracking(1.5)
+                        .foregroundStyle(Theme.accentGray)
                 }
             }
             .padding(Theme.paddingMedium)
@@ -38,25 +35,25 @@ struct TemplateDetailView: View {
             // Template Info
             VStack(alignment: .leading, spacing: 16) {
                 Text(template.title)
-                    .font(.system(size: 24, weight: .bold))
+                    .font(Theme.font(Theme.font2XL, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
 
                 HStack(spacing: 16) {
                     Label(template.formattedUseCount + " uses", systemImage: "person.2.fill")
-                        .font(.system(size: 14))
-                        .foregroundStyle(Theme.textSecondary)
+                        .font(Theme.font(Theme.fontSM, weight: .regular))
+                        .foregroundStyle(Theme.accentGray)
 
                     Label(template.category.rawValue, systemImage: "tag.fill")
-                        .font(.system(size: 14))
-                        .foregroundStyle(Theme.textSecondary)
+                        .font(Theme.font(Theme.fontSM, weight: .regular))
+                        .foregroundStyle(Theme.accentGray)
                 }
 
                 Divider()
                     .background(Theme.border)
 
                 Text("Create stunning videos with this template. Just upload your image and let the AI do the magic.")
-                    .font(.system(size: 14))
-                    .foregroundStyle(Theme.textSecondary)
+                    .font(Theme.font(Theme.fontSM, weight: .regular))
+                    .foregroundStyle(Theme.accentGray)
                     .lineSpacing(4)
             }
             .padding(Theme.paddingMedium)
@@ -72,15 +69,17 @@ struct TemplateDetailView: View {
                                 .tint(Theme.bgPrimary)
                         } else {
                             Image(systemName: "play.fill")
-                            Text("Use This Template")
+                            Text("USE THIS TEMPLATE")
+                                .font(Theme.font(Theme.fontSM, weight: .bold))
+                                .textCase(.uppercase)
+                                .tracking(1.5)
                         }
                     }
-                    .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(Theme.bgPrimary)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
-                    .background(Theme.accentOrange)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .background(Theme.textPrimary)
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.buttonRadius))
                 }
             }
             .padding(Theme.paddingMedium)

@@ -5,17 +5,21 @@ struct TagBadge: View {
 
     var body: some View {
         Text(type.title)
-            .font(Theme.monoFont(size: 9, weight: .bold))
+            .font(Theme.font(9, weight: .bold))
             .textCase(.uppercase)
-            .tracking(0.5)
-            .foregroundStyle(.white)
+            .tracking(0.8)
+            .foregroundStyle(accentColor)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
-            .background(backgroundColor)
+            .background(accentColor.opacity(0.15))
             .clipShape(RoundedRectangle(cornerRadius: 4))
+            .overlay(
+                RoundedRectangle(cornerRadius: 4)
+                    .stroke(accentColor.opacity(0.3), lineWidth: 1)
+            )
     }
 
-    private var backgroundColor: Color {
+    private var accentColor: Color {
         switch type {
         case .hot:
             return Theme.accentOrange
@@ -31,5 +35,5 @@ struct TagBadge: View {
         TagBadge(type: .new)
     }
     .padding()
-    .background(Color.black)
+    .background(Theme.bgPrimary)
 }

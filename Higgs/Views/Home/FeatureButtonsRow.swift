@@ -38,5 +38,5 @@ struct FeatureButtonsRow: View {
 
 #Preview {
     FeatureButtonsRow()
-        .background(Color.black)
+        .background(Theme.bgPrimary)
 }

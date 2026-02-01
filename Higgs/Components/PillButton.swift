@@ -9,19 +9,19 @@ struct PillButton: View {
         Button(action: action) {
             HStack(spacing: 8) {
                 Image(systemName: icon)
-                    .font(.system(size: 14, weight: .medium))
+                    .font(.system(size: 14, weight: .bold))
                 Text(title)
-                    .font(Theme.monoFont(size: 11, weight: .bold))
+                    .font(Theme.font(Theme.fontXS, weight: .bold))
                     .textCase(.uppercase)
-                    .tracking(0.8)
+                    .tracking(1.5)
             }
             .foregroundStyle(Theme.textPrimary)
             .padding(.horizontal, 14)
             .padding(.vertical, 12)
             .background(Theme.bgCard)
-            .clipShape(Capsule())
+            .clipShape(RoundedRectangle(cornerRadius: Theme.buttonRadius))
             .overlay(
-                Capsule()
+                RoundedRectangle(cornerRadius: Theme.buttonRadius)
                     .stroke(Theme.border, lineWidth: 1)
             )
         }
@@ -35,5 +35,5 @@ struct PillButton: View {
         PillButton(icon: "rectangle.on.rectangle", title: "Connect Frames")
     }
     .padding()
-    .background(Color.black)
+    .background(Theme.bgPrimary)
 }

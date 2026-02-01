@@ -16,6 +16,10 @@ struct ImageEditView: View {
                     .fill(Theme.bgCard)
                     .frame(maxWidth: .infinity)
                     .frame(height: 300)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: Theme.cardRadius)
+                            .stroke(Theme.border, lineWidth: 1)
+                    )
 
                 if let imageData = selectedImageData,
                    let uiImage = UIImage(data: imageData) {
@@ -29,9 +33,11 @@ struct ImageEditView: View {
                             Image(systemName: "photo.on.rectangle.angled")
                                 .font(.system(size: 48))
                                 .foregroundStyle(Theme.textSecondary)
-                            Text("Tap to select an image")
-                                .font(.system(size: 14))
-                                .foregroundStyle(Theme.textSecondary)
+                            Text("TAP TO SELECT AN IMAGE")
+                                .font(Theme.font(Theme.fontXS, weight: .bold))
+                                .textCase(.uppercase)
+                                .tracking(1.5)
+                                .foregroundStyle(Theme.accentGray)
                         }
                     }
                 }
@@ -57,15 +63,14 @@ struct ImageEditView: View {
             // Prompt Input Area
             VStack(spacing: 16) {
                 TextField("Describe the edit you want...", text: $editPrompt, axis: .vertical)
-                    .textFieldStyle(.plain)
-                    .font(.system(size: 16))
+                    .font(Theme.font(Theme.fontBase, weight: .regular))
                     .foregroundStyle(Theme.textPrimary)
                     .lineLimit(2...4)
                     .padding(12)
                     .background(Theme.bgCard)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.buttonRadius))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 12)
+                        RoundedRectangle(cornerRadius: Theme.buttonRadius)
                             .stroke(Theme.border, lineWidth: 1)
                     )
 
@@ -77,15 +82,17 @@ struct ImageEditView: View {
                                 .tint(Theme.bgPrimary)
                         } else {
                             Image(systemName: "checkmark.circle.fill")
-                            Text("Apply Edit")
+                            Text("APPLY EDIT")
+                                .font(Theme.font(Theme.fontSM, weight: .bold))
+                                .textCase(.uppercase)
+                                .tracking(1.5)
                         }
                     }
-                    .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(Theme.bgPrimary)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
                     .background(Theme.textPrimary)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.buttonRadius))
                 }
                 .disabled(selectedImageData == nil || isProcessing)
                 .opacity(selectedImageData == nil ? 0.5 : 1)
@@ -124,14 +131,21 @@ struct EditOptionButton: View {
         Button(action: action) {
             VStack(spacing: 6) {
                 Image(systemName: icon)
-                    .font(.system(size: 20))
+                    .font(.system(size: 20, weight: .bold))
                 Text(title)
-                    .font(.system(size: 12))
+                    .font(Theme.font(Theme.fontXS, weight: .bold))
+                    .textCase(.uppercase)
+                    .tracking(1)
             }
             .foregroundStyle(Theme.textPrimary)
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
-            .pillStyle()
+            .background(Theme.bgCard)
+            .clipShape(RoundedRectangle(cornerRadius: Theme.buttonRadius))
+            .overlay(
+                RoundedRectangle(cornerRadius: Theme.buttonRadius)
+                    .stroke(Theme.border, lineWidth: 1)
+            )
         }
         .buttonStyle(.plain)
     }
