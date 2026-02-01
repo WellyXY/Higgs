@@ -84,8 +84,9 @@ export async function generateVideo(
     // 建立 FormData，用 multipart/form-data 傳送
     const formData = new FormData();
 
-    // 將圖片 Buffer 轉為 Blob
-    const imageBlob = new Blob([sourceImage.imageData], {
+    // 將圖片 Buffer 轉為 Blob (先轉成 Uint8Array)
+    const imageUint8 = new Uint8Array(sourceImage.imageData);
+    const imageBlob = new Blob([imageUint8], {
       type: sourceImage.imageType || 'image/png'
     });
     formData.append('image', imageBlob, 'image.png');
