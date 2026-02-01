@@ -1,0 +1,489 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F01000001 /* HiggsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000001 /* HiggsApp.swift */; };
+		F01000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000002 /* ContentView.swift */; };
+		F01000003 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000003 /* HomeView.swift */; };
+		F01000004 /* HeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000004 /* HeaderView.swift */; };
+		F01000005 /* CreateNewCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000005 /* CreateNewCard.swift */; };
+		F01000006 /* FeatureButtonsRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000006 /* FeatureButtonsRow.swift */; };
+		F01000007 /* TemplateSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000007 /* TemplateSectionView.swift */; };
+		F01000008 /* TemplateCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000008 /* TemplateCardView.swift */; };
+		F01000009 /* ImageGenerationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000009 /* ImageGenerationView.swift */; };
+		F01000010 /* ImageEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000010 /* ImageEditView.swift */; };
+		F01000011 /* MotionControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000011 /* MotionControlView.swift */; };
+		F01000012 /* TemplateDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000012 /* TemplateDetailView.swift */; };
+		F01000013 /* PillButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000013 /* PillButton.swift */; };
+		F01000014 /* TagBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000014 /* TagBadge.swift */; };
+		F01000015 /* Template.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000015 /* Template.swift */; };
+		F01000016 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000016 /* HomeViewModel.swift */; };
+		F01000017 /* APIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000017 /* APIService.swift */; };
+		F01000018 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000018 /* Theme.swift */; };
+		F01000019 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02000019 /* Extensions.swift */; };
+		F01000020 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F02000020 /* Assets.xcassets */; };
+		F01000021 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F02000021 /* Preview Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F02000001 /* HiggsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HiggsApp.swift; sourceTree = "<group>"; };
+		F02000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F02000003 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		F02000004 /* HeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderView.swift; sourceTree = "<group>"; };
+		F02000005 /* CreateNewCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateNewCard.swift; sourceTree = "<group>"; };
+		F02000006 /* FeatureButtonsRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureButtonsRow.swift; sourceTree = "<group>"; };
+		F02000007 /* TemplateSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateSectionView.swift; sourceTree = "<group>"; };
+		F02000008 /* TemplateCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateCardView.swift; sourceTree = "<group>"; };
+		F02000009 /* ImageGenerationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageGenerationView.swift; sourceTree = "<group>"; };
+		F02000010 /* ImageEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageEditView.swift; sourceTree = "<group>"; };
+		F02000011 /* MotionControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionControlView.swift; sourceTree = "<group>"; };
+		F02000012 /* TemplateDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateDetailView.swift; sourceTree = "<group>"; };
+		F02000013 /* PillButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PillButton.swift; sourceTree = "<group>"; };
+		F02000014 /* TagBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagBadge.swift; sourceTree = "<group>"; };
+		F02000015 /* Template.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Template.swift; sourceTree = "<group>"; };
+		F02000016 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		F02000017 /* APIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIService.swift; sourceTree = "<group>"; };
+		F02000018 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		F02000019 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		F02000020 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F02000021 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		F03000001 /* Higgs.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Higgs.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F04000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F05000001 = {
+			isa = PBXGroup;
+			children = (
+				F05000002 /* Higgs */,
+				F05000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F05000002 /* Higgs */ = {
+			isa = PBXGroup;
+			children = (
+				F05000004 /* App */,
+				F05000005 /* Views */,
+				F05000006 /* Components */,
+				F05000007 /* Models */,
+				F05000008 /* ViewModels */,
+				F05000009 /* Services */,
+				F05000010 /* Utilities */,
+				F02000020 /* Assets.xcassets */,
+				F05000011 /* Preview Content */,
+			);
+			path = Higgs;
+			sourceTree = "<group>";
+		};
+		F05000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F03000001 /* Higgs.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F05000004 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F02000001 /* HiggsApp.swift */,
+				F02000002 /* ContentView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F05000005 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F05000012 /* Home */,
+				F05000013 /* Create */,
+				F02000012 /* TemplateDetailView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		F05000006 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				F02000013 /* PillButton.swift */,
+				F02000014 /* TagBadge.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		F05000007 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F02000015 /* Template.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		F05000008 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				F02000016 /* HomeViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		F05000009 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F02000017 /* APIService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		F05000010 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				F02000018 /* Theme.swift */,
+				F02000019 /* Extensions.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		F05000011 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				F02000021 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		F05000012 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				F02000003 /* HomeView.swift */,
+				F02000004 /* HeaderView.swift */,
+				F02000005 /* CreateNewCard.swift */,
+				F02000006 /* FeatureButtonsRow.swift */,
+				F02000007 /* TemplateSectionView.swift */,
+				F02000008 /* TemplateCardView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		F05000013 /* Create */ = {
+			isa = PBXGroup;
+			children = (
+				F02000009 /* ImageGenerationView.swift */,
+				F02000010 /* ImageEditView.swift */,
+				F02000011 /* MotionControlView.swift */,
+			);
+			path = Create;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F06000001 /* Higgs */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F08000001 /* Build configuration list for PBXNativeTarget "Higgs" */;
+			buildPhases = (
+				F07000001 /* Sources */,
+				F04000001 /* Frameworks */,
+				F07000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Higgs;
+			productName = Higgs;
+			productReference = F03000001 /* Higgs.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F09000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					F06000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = F08000002 /* Build configuration list for PBXProject "Higgs" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = F05000001;
+			productRefGroup = F05000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F06000001 /* Higgs */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F07000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F01000020 /* Assets.xcassets in Resources */,
+				F01000021 /* Preview Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F07000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F01000001 /* HiggsApp.swift in Sources */,
+				F01000002 /* ContentView.swift in Sources */,
+				F01000003 /* HomeView.swift in Sources */,
+				F01000004 /* HeaderView.swift in Sources */,
+				F01000005 /* CreateNewCard.swift in Sources */,
+				F01000006 /* FeatureButtonsRow.swift in Sources */,
+				F01000007 /* TemplateSectionView.swift in Sources */,
+				F01000008 /* TemplateCardView.swift in Sources */,
+				F01000009 /* ImageGenerationView.swift in Sources */,
+				F01000010 /* ImageEditView.swift in Sources */,
+				F01000011 /* MotionControlView.swift in Sources */,
+				F01000012 /* TemplateDetailView.swift in Sources */,
+				F01000013 /* PillButton.swift in Sources */,
+				F01000014 /* TagBadge.swift in Sources */,
+				F01000015 /* Template.swift in Sources */,
+				F01000016 /* HomeViewModel.swift in Sources */,
+				F01000017 /* APIService.swift in Sources */,
+				F01000018 /* Theme.swift in Sources */,
+				F01000019 /* Extensions.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		F0A000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		F0A000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F0A000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Higgs/Preview Content\"";
+				DEVELOPMENT_TEAM = 38S9U2H6M2;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.higgs.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F0A000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Higgs/Preview Content\"";
+				DEVELOPMENT_TEAM = 38S9U2H6M2;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.higgs.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F08000001 /* Build configuration list for PBXNativeTarget "Higgs" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F0A000003 /* Debug */,
+				F0A000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F08000002 /* Build configuration list for PBXProject "Higgs" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F0A000001 /* Debug */,
+				F0A000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F09000001 /* Project object */;
+}
